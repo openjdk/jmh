@@ -90,9 +90,7 @@ class XSVResultFormat implements ResultFormat {
     }
 
     private void printLine(String label, BenchmarkParams benchmarkParams, SortedSet<String> params, Result result) {
-        out.print("\"");
-        out.print(label);
-        out.print("\"");
+        out.print(quote(label));
         out.print(delimiter);
         out.print("\"");
         out.print(benchmarkParams.getMode().shortLabel());
@@ -106,9 +104,7 @@ class XSVResultFormat implements ResultFormat {
         out.print(delimiter);
         out.print(emit(result.getScoreError()));
         out.print(delimiter);
-        out.print("\"");
-        out.print(result.getScoreUnit());
-        out.print("\"");
+        out.print(quote(result.getScoreUnit()));
 
         for (String p : params) {
             out.print(delimiter);
@@ -121,9 +117,13 @@ class XSVResultFormat implements ResultFormat {
         out.print("\r\n");
     }
 
+    private String quote(String v) {
+        return "\"" + v.replaceAll("\"", "\"\"") + "\"";
+    }
+
     private String emit(String v) {
         if (v.contains(delimiter) || v.contains(" ") || v.contains("\n") || v.contains("\r") || v.contains("\"")) {
-            return "\"" + v.replaceAll("\"", "\"\"") + "\"";
+            return quote(v);
         } else {
             return v;
         }
