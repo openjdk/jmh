@@ -101,7 +101,7 @@ class JSONResultFormat implements ResultFormat {
             pw.println("\"scoreError\" : " + emit(primaryResult.getScoreError()) + ",");
             pw.println("\"scoreConfidence\" : " + emit(primaryResult.getScoreConfidence()) + ",");
             pw.println(emitPercentiles(primaryResult.getStatistics()));
-            pw.println("\"scoreUnit\" : \"" + primaryResult.getScoreUnit() + "\",");
+            pw.println("\"scoreUnit\" : " + toJsonString(primaryResult.getScoreUnit()) + ",");
 
             switch (params.getMode()) {
                 case SampleTime:
@@ -121,12 +121,12 @@ class JSONResultFormat implements ResultFormat {
                 Result result = e.getValue();
 
                 StringBuilder sb = new StringBuilder();
-                sb.append("\"").append(secondaryName).append("\" : {");
+                sb.append(toJsonString(secondaryName)).append(" : {");
                 sb.append("\"score\" : ").append(emit(result.getScore())).append(",");
                 sb.append("\"scoreError\" : ").append(emit(result.getScoreError())).append(",");
                 sb.append("\"scoreConfidence\" : ").append(emit(result.getScoreConfidence())).append(",");
                 sb.append(emitPercentiles(result.getStatistics()));
-                sb.append("\"scoreUnit\" : \"").append(result.getScoreUnit()).append("\",");
+                sb.append("\"scoreUnit\" : ").append(toJsonString(result.getScoreUnit())).append(",");
                 sb.append("\"rawData\" : ");
 
                 Collection<String> l2 = new ArrayList<>();
