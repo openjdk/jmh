@@ -91,7 +91,11 @@ class XCTraceTableHandler extends DefaultHandler {
 
     public final void parse(File file) {
         try {
-            SAXParserFactory.newInstance().newSAXParser().parse(file, this);
+            SAXParserFactory factory = SAXParserFactory.newInstance();
+            // xctrace exports carry no doctype, and resolving one would splice
+            // local files or remote resources into the parsed table.
+            factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+            factory.newSAXParser().parse(file, this);
         } catch (ParserConfigurationException | SAXException | IOException e) {
             throw new IllegalStateException(e);
         }
