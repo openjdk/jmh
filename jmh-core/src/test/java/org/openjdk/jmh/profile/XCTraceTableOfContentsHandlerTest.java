@@ -25,12 +25,16 @@
 package org.openjdk.jmh.profile;
 
 import org.junit.Test;
+import org.openjdk.jmh.util.FileUtils;
 
+import java.io.File;
+import java.io.PrintWriter;
 import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 public class XCTraceTableOfContentsHandlerTest extends XCTraceTestBase {
     private final XCTraceTableOfContentsHandler handler = new XCTraceTableOfContentsHandler();
@@ -104,5 +108,31 @@ public class XCTraceTableOfContentsHandlerTest extends XCTraceTestBase {
         List<XCTraceTableHandler.XCTraceTableDesc> tables = handler.getSupportedTables();
         assertEquals(1, tables.size());
         assertEquals(XCTraceTableHandler.ProfilingTableType.TIME_PROFILE, tables.get(0).getTableType());
+    }
+
+    @Test
+    public void parseTocWithDoctype() throws Exception {
+        File external = FileUtils.tempFile("xctrace-external");
+        try (PrintWriter pw = new PrintWriter(external)) {
+            pw.print("2023-08-27T18:26:46.998+02:00");
+        }
+
+        File toc = FileUtils.tempFile("xctrace-toc.xml");
+        FileUtils.writeLines(toc, Arrays.asList(
+                "<?xml version=\"1.0\"?>",
+                "<!DOCTYPE trace-toc [<!ENTITY leak SYSTEM \"" + external.toURI() + "\">]>",
+                "<trace-toc><run number=\"1\"><info><summary>",
+                "<start-date>&leak;</start-date>",
+                "</summary></info></run></trace-toc>"
+        ));
+
+        try {
+            handler.parse(toc);
+            fail("Doctype was accepted, the external entity resolved to record start " +
+                    handler.getRecordStartMs());
+        } catch (IllegalStateException e) {
+            // expected: the document is rejected before the entity is resolved
+        }
+        assertEquals(0L, handler.getRecordStartMs());
     }
 }
