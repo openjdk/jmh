@@ -35,6 +35,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.ObjectOutputStream;
 import java.util.Collection;
+import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
 public class TestOptions {
@@ -197,6 +198,22 @@ public class TestOptions {
             CommandLineOptions cmdLine = new CommandLineOptions("-v", mode.toString().toUpperCase());
             Options builder = new OptionsBuilder().verbosity(mode).build();
             Assert.assertEquals(builder.verbosity(), cmdLine.verbosity());
+        }
+    }
+
+    @Test
+    public void testVerbose_LC_TurkishLocale() throws Exception {
+        // "silent" uppercases to "S\u0130LENT" under a Turkish default locale.
+        Locale prev = Locale.getDefault();
+        Locale.setDefault(new Locale("tr", "TR"));
+        try {
+            for (VerboseMode mode : VerboseMode.values()) {
+                CommandLineOptions cmdLine = new CommandLineOptions("-v", mode.toString().toLowerCase(Locale.ROOT));
+                Options builder = new OptionsBuilder().verbosity(mode).build();
+                Assert.assertEquals(builder.verbosity(), cmdLine.verbosity());
+            }
+        } finally {
+            Locale.setDefault(prev);
         }
     }
 

@@ -301,7 +301,7 @@ public class CommandLineOptions implements Options {
 
             if (set.has(optResultFormat)) {
                 try {
-                    resultFormat = Optional.of(ResultFormatType.valueOf(optResultFormat.value(set).toUpperCase()));
+                    resultFormat = Optional.of(ResultFormatType.valueOf(optResultFormat.value(set).toUpperCase(Locale.ROOT)));
                 } catch (IllegalArgumentException iae) {
                     throw new CommandLineOptionException(iae.getMessage(), iae);
                 }
@@ -346,7 +346,7 @@ public class CommandLineOptions implements Options {
             if (set.has(optVerboseMode)) {
                 try {
                     if (set.hasArgument(optVerboseMode)) {
-                        verbose = Optional.of(VerboseMode.valueOf(set.valueOf(optVerboseMode).toUpperCase()));
+                        verbose = Optional.of(VerboseMode.valueOf(set.valueOf(optVerboseMode).toUpperCase(Locale.ROOT)));
                     } else {
                         verbose = Optional.of(VerboseMode.EXTRA);
                     }
@@ -465,7 +465,7 @@ public class CommandLineOptions implements Options {
         StringBuilder sb = new StringBuilder();
 
         for (ResultFormatType f : ResultFormatType.values()) {
-            sb.append(f.toString().toLowerCase());
+            sb.append(f.toString().toLowerCase(Locale.ROOT));
             sb.append(", ");
         }
         sb.setLength(sb.length() - 2);

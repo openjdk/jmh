@@ -36,6 +36,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -122,7 +123,7 @@ public class ClassUtils {
 
                 int c;
                 for (c = 0; c < names.length; c++) {
-                    if (names[c].toLowerCase().equals(names[c])) {
+                    if (names[c].toLowerCase(Locale.ROOT).equals(names[c])) {
                         prefix[c] = names[c];
                     } else {
                         break;
@@ -137,7 +138,7 @@ public class ClassUtils {
             while (c < Math.min(prefix.length, names.length)) {
                 String n = names[c];
                 String p = prefix[c];
-                if (!n.equals(p) || !n.toLowerCase().equals(n)) {
+                if (!n.equals(p) || !n.toLowerCase(Locale.ROOT).equals(n)) {
                     break;
                 }
                 c++;

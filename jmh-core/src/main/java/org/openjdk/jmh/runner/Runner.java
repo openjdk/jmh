@@ -240,7 +240,7 @@ public class Runner extends BaseRunner {
         if (options.getResult().hasValue() || options.getResultFormat().hasValue()) {
             resultFile = options.getResult().orElse(
                         Defaults.RESULT_FILE_PREFIX + "." +
-                                options.getResultFormat().orElse(Defaults.RESULT_FORMAT).toString().toLowerCase()
+                                options.getResultFormat().orElse(Defaults.RESULT_FORMAT).toString().toLowerCase(Locale.ROOT)
                     );
             try {
                 FileUtils.touch(resultFile);

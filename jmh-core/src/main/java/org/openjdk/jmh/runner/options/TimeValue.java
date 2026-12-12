@@ -25,6 +25,7 @@
 package org.openjdk.jmh.runner.options;
 
 import java.io.Serializable;
+import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -165,7 +166,7 @@ public class TimeValue implements Serializable {
         if (timeString == null) {
             throw new IllegalArgumentException("String is null");
         }
-        timeString = timeString.replaceAll(" ", "").toLowerCase();
+        timeString = timeString.replaceAll(" ", "").toLowerCase(Locale.ROOT);
         if (timeString.contains("ns")) {
             return new TimeValue(Integer.parseInt(timeString.substring(0, timeString.indexOf("ns"))), TimeUnit.NANOSECONDS);
         }

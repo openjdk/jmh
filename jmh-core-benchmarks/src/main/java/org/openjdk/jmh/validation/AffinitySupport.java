@@ -30,11 +30,12 @@ import java.io.File;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 
 public class AffinitySupport {
 
     public static boolean isLinux() {
-        return System.getProperty("os.name").toLowerCase().contains("linux");
+        return System.getProperty("os.name").toLowerCase(Locale.ROOT).contains("linux");
     }
 
     public static boolean isSupported() {

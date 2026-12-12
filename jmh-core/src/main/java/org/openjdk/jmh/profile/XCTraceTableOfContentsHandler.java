@@ -95,7 +95,7 @@ class XCTraceTableOfContentsHandler extends XCTraceTableHandler {
 
     private void parseCountersProfile(Attributes attributes) {
         String trigger = Objects.requireNonNull(attributes.getValue(XCTraceTableHandler.TRIGGER));
-        TriggerType triggerType = TriggerType.valueOf(trigger.toUpperCase());
+        TriggerType triggerType = TriggerType.valueOf(trigger.toUpperCase(Locale.ROOT));
 
         if (triggerType == TriggerType.PMI) {
             parsePmiSampleTable(attributes);

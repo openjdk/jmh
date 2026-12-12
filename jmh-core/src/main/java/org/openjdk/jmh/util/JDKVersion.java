@@ -24,10 +24,12 @@
  */
 package org.openjdk.jmh.util;
 
+import java.util.Locale;
+
 public class JDKVersion {
 
     public static int parseMajor(String version) {
-        version = version.toLowerCase();
+        version = version.toLowerCase(Locale.ROOT);
 
         int dotIdx = version.indexOf(".");
         if (dotIdx != -1) {

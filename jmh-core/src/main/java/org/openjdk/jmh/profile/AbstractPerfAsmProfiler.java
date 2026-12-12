@@ -1016,7 +1016,7 @@ public abstract class AbstractPerfAsmProfiler implements ExternalProfiler {
 
                         MethodDesc desc = MethodDesc.javaMethod(
                                 map.get("method"),
-                                (map.get("compiler") != null) ? map.get("compiler").toUpperCase() : null,
+                                (map.get("compiler") != null) ? map.get("compiler").toUpperCase(Locale.ROOT) : null,
                                 map.get("level"),
                                 methodVersions.incrementAndGet(map.get("method")),
                                 map.get("compile_id"));
