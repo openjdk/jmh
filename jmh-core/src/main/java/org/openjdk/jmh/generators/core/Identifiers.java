@@ -28,6 +28,7 @@ import org.openjdk.jmh.annotations.Scope;
 
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -59,7 +60,7 @@ class Identifiers {
         }
 
         String[] strings = e.split("\\.");
-        String name = strings[strings.length - 1].toLowerCase();
+        String name = strings[strings.length - 1].toLowerCase(Locale.ROOT);
 
         String collapsedName = name + (collapsedIndex++) + "_";
         collapsedTypes.put(e, collapsedName);

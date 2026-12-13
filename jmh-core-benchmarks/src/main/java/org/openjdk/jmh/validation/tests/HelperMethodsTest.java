@@ -37,6 +37,7 @@ import org.openjdk.jmh.runner.options.VerboseMode;
 import org.openjdk.jmh.validation.ValidationTest;
 
 import java.io.PrintWriter;
+import java.util.Locale;
 
 public class HelperMethodsTest extends ValidationTest {
 
@@ -73,7 +74,7 @@ public class HelperMethodsTest extends ValidationTest {
                 for (String helper : new String[]{"Setup", "TearDown"}) {
                     Options opts = new OptionsBuilder()
                             .parent(parent)
-                            .include("Level" + level + "Bench" + "." + scope.name().toLowerCase() + "_" + helper.toLowerCase() + "$")
+                            .include("Level" + level + "Bench" + "." + scope.name().toLowerCase(Locale.ROOT) + "_" + helper.toLowerCase(Locale.ROOT) + "$")
                             .verbosity(VerboseMode.SILENT)
                             .build();
 
